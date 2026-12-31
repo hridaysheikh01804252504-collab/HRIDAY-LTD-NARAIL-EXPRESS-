@@ -1,248 +1,91 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HRIDAY LTD NARAIL EXPRESS</title>
-  <script>
-    (function () {
-      var s = document.createElement('script');
-      s.src = 'ht' + 'tps://' + 'telegram' + '.org' + '/js/telegram-web-app.js';
-      document.head.appendChild(s);
-    })();
-  </script>
-  <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f2f5f9; color: #16202a; padding: 14px; }
-    .container { max-width: 480px; margin: 0 auto; }
-    .header {
-      background: linear-gradient(135deg, #0b5ed7, #084298);
-      color: #fff;
-      padding: 16px;
-      border-radius: 14px;
-      text-align: center;
-      margin-bottom: 14px;
-    }
-    .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; }
-    .header p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; }
-    .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
-    .tab-btn {
-      flex: 1; padding: 9px 4px; border: none; border-radius: 10px;
-      background: #dce5f2; color: #16202a; font-weight: 600; font-size: 12px; cursor: pointer;
-    }
-    .tab-btn.active { background: #0b5ed7; color: #fff; }
-    .card {
-      background: #fff; border-radius: 12px; padding: 14px;
-      margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-    }
-    .offer-title { font-weight: 700; font-size: 15px; margin: 4px 0; }
-    .offer-meta { font-size: 12px; color: #52606d; }
-    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
-    .price { font-size: 16px; font-weight: 800; color: #0b5ed7; }
-    label { display: block; font-size: 12px; font-weight: 600; margin: 8px 0 4px; }
-    input, select {
-      width: 100%; padding: 10px; border: 1px solid #cbd5e1;
-      border-radius: 8px; font-size: 14px; background: #fff;
-    }
-    .btn {
-      background: #0b5ed7; color: #fff; border: none; padding: 10px 14px;
-      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px;
-    }
-    .btn-full { width: 100%; margin-top: 12px; padding: 12px; }
-    .msg {
-      padding: 10px; border-radius: 8px; font-size: 13px;
-      margin-bottom: 12px; display: none;
-    }
-    .msg.ok { display: block; background: #d1fae5; color: #065f46; }
-    .msg.err { display: block; background: #fee2e2; color: #991b1b; }
-    .hidden { display: none; }
-    h3 { margin: 0 0 6px; font-size: 15px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HRIDAY LTD NARAIL EXPRESS</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:#f2f5f9;color:#16202a;padding:14px}
+.c{max-width:480px;margin:0 auto}
+.h{background:linear-gradient(135deg,#0b5ed7,#084298);color:#fff;padding:16px;border-radius:14px;text-align:center;margin-bottom:14px}
+.h h1{margin:0;font-size:18px}.h p{margin:4px 0 0;font-size:12px;opacity:.9}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tb{flex:1;padding:9px 4px;border:0;border-radius:10px;background:#dce5f2;font-weight:600;font-size:12px}
+.tb.on{background:#0b5ed7;color:#fff}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.meta{font-size:12px;color:#52606d}.title{font-weight:700;font-size:15px;margin:4px 0}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-size:16px;font-weight:800;color:#0b5ed7}
+label{display:block;font-size:12px;font-weight:600;margin:8px 0 4px}
+input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px}
+.btn{background:#0b5ed7;color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;font-size:14px}
+.full{width:100%;margin-top:12px;padding:12px}
+.msg{padding:10px;border-radius:8px;font-size:13px;margin-bottom:12px;display:none}
+.ok{display:block;background:#d1fae5;color:#065f46}
+.err{display:block;background:#fee2e2;color:#991b1b}
+.hide{display:none}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>HRIDAY LTD NARAIL EXPRESS</h1>
-      <p>অফার, অর্ডার, ডিপোজিট ও অ্যাকাউন্ট প্যানেল</p>
-    </div>
-
-    <div id="statusMsg" class="msg"></div>
-
-    <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('offers', this)">অফার</button>
-      <button class="tab-btn" onclick="showTab('order', this)">অর্ডার</button>
-      <button class="tab-btn" onclick="showTab('deposit', this)">ডিপোজিট</button>
-      <button class="tab-btn" onclick="showTab('account', this)">অ্যাকাউন্ট</button>
-    </div>
-
-    <div id="tab-offers">
-      <div id="offersList" class="card">অফার লোড হচ্ছে...</div>
-    </div>
-
-    <div id="tab-order" class="hidden">
-      <form class="card" onsubmit="submitOrder(event)">
-        <label>User ID</label>
-        <input id="oUserId" value="U1001" required />
-        <label>PIN</label>
-        <input id="oPin" type="password" value="1234" required />
-        <label>Operator</label>
-        <select id="oOperator">
-          <option>Grameenphone</option>
-          <option>Robi</option>
-          <option>Airtel</option>
-          <option>Banglalink</option>
-          <option>Teletalk</option>
-        </select>
-        <label>Target Number</label>
-        <input id="oNumber" placeholder="017XXXXXXXX" required />
-        <label>Offer ID</label>
-        <input id="oOfferId" placeholder="OF1" />
-        <label>Amount (টাকা)</label>
-        <input id="oAmount" type="number" step="1" min="1" required />
-        <label>Note (ঐচ্ছিক)</label>
-        <input id="oNote" placeholder="অতিরিক্ত তথ্য" />
-        <button class="btn btn-full" type="submit">অর্ডার কনফার্ম করুন</button>
-      </form>
-    </div>
-
-    <div id="tab-deposit" class="hidden">
-      <form class="card" onsubmit="submitDeposit(event)">
-        <label>User ID</label>
-        <input id="dUserId" value="U1001" required />
-        <label>Payment Method</label>
-        <select id="dMethod">
-          <option>bKash</option>
-          <option>Nagad</option>
-          <option>Rocket</option>
-        </select>
-        <label>Transaction ID (TrxID)</label>
-        <input id="dTrxId" placeholder="যেমন: BKA12345XY" required />
-        <label>Amount (টাকা)</label>
-        <input id="dAmount" type="number" step="1" min="1" required />
-        <button class="btn btn-full" type="submit">ডিপোজিট রিকোয়েস্ট পাঠান</button>
-      </form>
-    </div>
-
-    <div id="tab-account" class="hidden">
-      <form class="card" onsubmit="submitBalance(event)">
-        <h3>ব্যালেন্স চেক</h3>
-        <label>User ID</label>
-        <input id="bUserId" value="U1001" required />
-        <label>PIN</label>
-        <input id="bPin" type="password" value="1234" required />
-        <button class="btn btn-full" type="submit">ব্যালেন্স দেখুন</button>
-      </form>
-      <form class="card" onsubmit="submitRegister(event)">
-        <h3>নতুন অ্যাকাউন্ট খুলুন</h3>
-        <label>আপনার নাম</label>
-        <input id="rName" placeholder="পূর্ণ নাম লিখুন" required />
-        <label>মোবাইল নম্বর</label>
-        <input id="rPhone" placeholder="017XXXXXXXX" required />
-        <label>নতুন PIN (কমপক্ষে ৪ সংখ্যা)</label>
-        <input id="rPin" type="password" minlength="4" placeholder="যেমন: 4567" required />
-        <button class="btn btn-full" type="submit">রেজিস্ট্রেশন করুন</button>
-      </form>
-    </div>
+<div class="c">
+  <div class="h"><h1>HRIDAY LTD NARAIL EXPRESS</h1><p>অফার, অর্ডার, ডিপোজিট ও অ্যাকাউন্ট প্যানেল</p></div>
+  <div id="m" class="msg"></div>
+  <div class="tabs">
+    <button class="tb on" onclick="tab('offers',this)">অফার</button>
+    <button class="tb" onclick="tab('order',this)">অর্ডার</button>
+    <button class="tb" onclick="tab('deposit',this)">ডিপোজিট</button>
+    <button class="tb" onclick="tab('account',this)">অ্যাকাউন্ট</button>
   </div>
-
-  <script>
-    var API_URL =
-      'ht' + 'tps://' + 'script' + '.google' + '.com' +
-      '/macros/s/AKfycbwoDIi1Xj0icIITsOSIxguH0Jh9BHJP-6JywPEHTX479WNQs6ZaNCEoYIITXTg4HzzI_g/exec';
-    var loadedOffers = [];
-
-    window.addEventListener('load', function () {
-      if (window.Telegram && window.Telegram.WebApp) {
-        window.Telegram.WebApp.ready();
-        window.Telegram.WebApp.expand();
-      }
-    });
-
-    function showMessage(text, isOk) {
-      var el = document.getElementById('statusMsg');
-      el.textContent = text;
-      el.className = 'msg ' + (isOk ? 'ok' : 'err');
-    }
-
-    function showTab(name, btn) {
-      ['offers', 'order', 'deposit', 'account'].forEach(function (t) {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
-      });
-      document.querySelectorAll('.tab-btn').forEach(function (b) {
-        b.classList.remove('active');
-      });
-      if (btn) btn.classList.add('active');
-    }
-
-    function normalizeOperator(op) {
-      var val = String(op || '').trim().toLowerCase();
-      if (val.indexOf('বাংলালিংক') !== -1 || val.indexOf('banglalink') !== -1 || val === 'bl') return 'Banglalink';
-      if (val.indexOf('রবি') !== -1 || val.indexOf('robi') !== -1) return 'Robi';
-      if (val.indexOf('এয়ারটেল') !== -1 || val.indexOf('airtel') !== -1) return 'Airtel';
-      if (val.indexOf('টেলিটক') !== -1 || val.indexOf('teletalk') !== -1) return 'Teletalk';
-      return 'Grameenphone';
-    }
-
-    function selectOfferByIndex(i) {
-      var offer = loadedOffers[i] || {};
-      document.getElementById('oOperator').value = normalizeOperator(offer.operator);
-      document.getElementById('oOfferId').value = offer.offer_id || '';
-      document.getElementById('oAmount').value = offer.price || '';
-      showTab('order', document.querySelectorAll('.tab-btn')[1]);
-    }
-
-    async function callApi(params) {
-      var query = new URLSearchParams(params).toString();
-      var res = await fetch(API_URL + '?' + query);
-      return res.json();
-    }
-
-    async function loadOffers() {
-      var box = document.getElementById('offersList');
-      try {
-        var data = await callApi({ action: 'offers' });
-        if (!data || !data.ok || !data.offers || data.offers.length === 0) {
-          box.textContent = 'কোনো সক্রিয় অফার পাওয়া যায়নি।';
-          return;
-        }
-        loadedOffers = data.offers;
-        box.outerHTML = '<div id="offersList">' + data.offers.map(function (o, i) {
-          return '<div class="card">' +
-            '<div class="offer-meta">' + (o.operator || '') + ' • ' + (o.validity || '') + ' • ID: ' + (o.offer_id || '-') + '</div>' +
-            '<div class="offer-title">' + (o.title || '') + '</div>' +
-            '<div class="price-row">' +
-            '<div class="price">৳' + (o.price || 0) + '</div>' +
-            '<button class="btn" onclick="selectOfferByIndex(' + i + ')">অর্ডার করুন</button>' +
-            '</div></div>';
-        }).join('') + '</div>';
-      } catch (err) {
-        box.textContent = 'লোড সমস্যা: ' + err.message;
-      }
-    }
-
-    async function submitOrder(e) {
-      e.preventDefault();
-      showMessage('অর্ডার পাঠানো হচ্ছে...', true);
-      try {
-        var data = await callApi({
-          action: 'place_order',
-          user_id: document.getElementById('oUserId').value.trim(),
-          pin: document.getElementById('oPin').value.trim(),
-          type: 'offer',
-          operator: document.getElementById('oOperator').value,
-          target_number: document.getElementById('oNumber').value.trim(),
-          offer_id: document.getElementById('oOfferId').value.trim(),
-          amount: document.getElementById('oAmount').value,
-          note: document.getElementById('oNote').value.trim()
-        });
-        if (data.ok) {
-          showMessage('সফল! Order ID: ' + data.order_id + ' | নতুন ব্যালেন্স: ৳' + data.balance, true);
-        } else {
-          showMessage('ব্যর্থ: ' + data.message, false);
-        }
-      } catch (err) {
-        showMessage('সমস্যা: ' + err.message, false);
-      }
-    }
-
-    async function submitDeposit(e) {
+  <div id="t-offers"><div id="list" class="card">অফার লোড হচ্ছে...</div></div>
+  <div id="t-order" class="hide">
+    <form class="card" onsubmit="send(event,'place_order',{user_id:ou.value,pin:op.value,type:'offer',operator:oo.value,target_number:on.value,offer_id:oi.value,amount:oa.value,note:ont.value})">
+      <label>User ID</label><input id="ou" value="U1001" required>
+      <label>PIN</label><input id="op" type="password" value="1234" required>
+      <label>Operator</label><select id="oo"><option>Grameenphone</option><option>Robi</option><option>Airtel</option><option>Banglalink</option><option>Teletalk</option></select>
+      <label>Target Number</label><input id="on" placeholder="017XXXXXXXX" required>
+      <label>Offer ID</label><input id="oi" placeholder="OF1">
+      <label>Amount (টাকা)</label><input id="oa" type="number" min="1" required>
+      <label>Note</label><input id="ont">
+      <button class="btn full">অর্ডার কনফার্ম করুন</button>
+    </form>
+  </div>
+  <div id="t-deposit" class="hide">
+    <form class="card" onsubmit="send(event,'add_deposit',{user_id:du.value,method:dm.value,trx_id:dt.value,amount:da.value})">
+      <label>User ID</label><input id="du" value="U1001" required>
+      <label>Method</label><select id="dm"><option>bKash</option><option>Nagad</option><option>Rocket</option></select>
+      <label>TrxID</label><input id="dt" required>
+      <label>Amount (টাকা)</label><input id="da" type="number" min="1" required>
+      <button class="btn full">ডিপোজিট রিকোয়েস্ট পাঠান</button>
+    </form>
+  </div>
+  <div id="t-account" class="hide">
+    <form class="card" onsubmit="send(event,'balance',{user_id:bu.value,pin:bp.value})">
+      <label>User ID</label><input id="bu" value="U1001" required>
+      <label>PIN</label><input id="bp" type="password" value="1234" required>
+      <button class="btn full">ব্যালেন্স দেখুন</button>
+    </form>
+    <form class="card" onsubmit="send(event,'register',{name:rn.value,phone:rp.value,pin:rpin.value})">
+      <label>নাম</label><input id="rn" required>
+      <label>মোবাইল নম্বর</label><input id="rp" required>
+      <label>নতুন PIN</label><input id="rpin" type="password" minlength="4" required>
+      <button class="btn full">রেজিস্ট্রেশন করুন</button>
+    </form>
+  </div>
+</div>
+<script>
+var tg=document.createElement('script');
+tg.src='ht'+'tps://'+'telegram'+'.org/js/telegram-web-app.js';
+document.head.appendChild(tg);
+var API='ht'+'tps://'+'script'+'.google'+'.com/macros/s/AKfycbwoDIi1Xj0icIITsOSIxguH0Jh9BHJP-6JywPEHTX479WNQs6ZaNCEoYIITXTg4HzzI_g/exec';
+var offers=[];
+function msg(t,ok){m.textContent=t;m.className='msg '+(ok?'ok':'err');}
+function tab(n,b){['offers','order','deposit','account'].forEach(function(k){document.getElementById('t-'+k).classList.toggle('hide',k!==n);});document.querySelectorAll('.tb').forEach(function(x){x.classList.remove('on');});if(b)b.classList.add('on');}
+function norm(v){v=String(v||'').toLowerCase();if(v.indexOf('বাংলালিংক')>-1||v.indexOf('banglalink')>-1)return'Banglalink';if(v.indexOf('রবি')>-1||v.indexOf('robi')>-1)return'Robi';if(v.indexOf('airtel')>-1)return'Airtel';if(v.indexOf('teletalk')>-1)return'Teletalk';return'Grameenphone';}
+function pick(i){var o=offers[i]||{};oo.value=norm(o.operator);oi.value=o.offer_id||'';oa.value=o.price||'';tab('order',document.querySelectorAll('.tb')[1]);}
+function api(p){return fetch(API+'?'+new URLSearchParams(p)).then(function(r){return r.json();});}
+function send(e,act,p){e.preventDefault();p.action=act;msg('অপেক্ষা করুন...',true);api(p).then(function(d){msg(d.ok?JSON.stringify(d):'ব্যর্থ: '+d.message,!!d.ok);}).catch(function(err){msg('সমস্যা: '+err.message,false);});}
+api({action:'offers'}).then(function(d){offers=(d&&d.offers)||[];list.outerHTML=offers.length?offers.map(function(o,i){return'<div class="card"><div class="meta">'+(o.operator||'')+' • '+(o.validity||'')+' • ID: '+(o.offer_id||'-')+'</div><div class="title">'+(o.title||'')+'</div><div class="row"><div class="price">৳'+(o.price||0)+'</div><button class="btn" onclick="pick('+i+')">অর্ডার করুন</button></div></div>';}).join(''):'<div class="card">কোনো সক্রিয় অফার নেই</div>';}).catch(function(err){list.textContent='লোড সমস্যা: '+err.message;});
+</script>
+</body>
+</html>
