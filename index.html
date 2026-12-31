@@ -37,9 +37,9 @@ input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;
     <button class="tb" onclick="tab('deposit',this)">ডিপোজিট</button>
     <button class="tb" onclick="tab('account',this)">অ্যাকাউন্ট</button>
   </div>
-  <div id="t-offers"><div id="list" class="card">অফার লোড হচ্ছে...</div></div>
+  <div id="t-offers"><div id="list" class="card">অফার লোড হচ্ছে (v2)...</div></div>
   <div id="t-order" class="hide">
-    <form class="card" onsubmit="send(event,'place_order',{user_id:ou.value,pin:op.value,type:'offer',operator:oo.value,target_number:on.value,offer_id:oi.value,amount:oa.value,note:ont.value})">
+    <form class="card" onsubmit="send(event,'place_order',{user_id:el('ou').value,pin:el('op').value,type:'offer',operator:el('oo').value,target_number:el('on').value,offer_id:el('oi').value,amount:el('oa').value,note:el('ont').value})">
       <label>User ID</label><input id="ou" value="U1001" required>
       <label>PIN</label><input id="op" type="password" value="1234" required>
       <label>Operator</label><select id="oo"><option>Grameenphone</option><option>Robi</option><option>Airtel</option><option>Banglalink</option><option>Teletalk</option></select>
@@ -51,7 +51,7 @@ input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;
     </form>
   </div>
   <div id="t-deposit" class="hide">
-    <form class="card" onsubmit="send(event,'add_deposit',{user_id:du.value,method:dm.value,trx_id:dt.value,amount:da.value})">
+    <form class="card" onsubmit="send(event,'add_deposit',{user_id:el('du').value,method:el('dm').value,trx_id:el('dt').value,amount:el('da').value})">
       <label>User ID</label><input id="du" value="U1001" required>
       <label>Method</label><select id="dm"><option>bKash</option><option>Nagad</option><option>Rocket</option></select>
       <label>TrxID</label><input id="dt" required>
@@ -60,12 +60,12 @@ input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;
     </form>
   </div>
   <div id="t-account" class="hide">
-    <form class="card" onsubmit="send(event,'balance',{user_id:bu.value,pin:bp.value})">
+    <form class="card" onsubmit="send(event,'balance',{user_id:el('bu').value,pin:el('bp').value})">
       <label>User ID</label><input id="bu" value="U1001" required>
       <label>PIN</label><input id="bp" type="password" value="1234" required>
       <button class="btn full">ব্যালেন্স দেখুন</button>
     </form>
-    <form class="card" onsubmit="send(event,'register',{name:rn.value,phone:rp.value,pin:rpin.value})">
+    <form class="card" onsubmit="send(event,'register',{name:el('rn').value,phone:el('rp').value,pin:el('rpin').value})">
       <label>নাম</label><input id="rn" required>
       <label>মোবাইল নম্বর</label><input id="rp" required>
       <label>নতুন PIN</label><input id="rpin" type="password" minlength="4" required>
@@ -74,18 +74,18 @@ input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;
   </div>
 </div>
 <script>
-var tg=document.createElement('script');
-tg.src='ht'+'tps://'+'telegram'+'.org/js/telegram-web-app.js';
-document.head.appendChild(tg);
-var API='ht'+'tps://'+'script'+'.google'+'.com/macros/s/AKfycbwoDIi1Xj0icIITsOSIxguH0Jh9BHJP-6JywPEHTX479WNQs6ZaNCEoYIITXTg4HzzI_g/exec';
+var ID='AKfycbwoDIi1Xj0icIITsOSIxguH0Jh9BHJP-6JywPEHTX479WNQs6ZaNCEoYIITXTg4HzzI_g';
+var API='ht'+'tps://'+'script'+'.google'+'.com/macros/s/'+ID+'/exec';
 var offers=[];
-function msg(t,ok){m.textContent=t;m.className='msg '+(ok?'ok':'err');}
-function tab(n,b){['offers','order','deposit','account'].forEach(function(k){document.getElementById('t-'+k).classList.toggle('hide',k!==n);});document.querySelectorAll('.tb').forEach(function(x){x.classList.remove('on');});if(b)b.classList.add('on');}
+function el(id){return document.getElementById(id);}
+function msg(t,ok){var m=el('m');m.textContent=t;m.className='msg '+(ok?'ok':'err');}
+function tab(n,b){['offers','order','deposit','account'].forEach(function(k){el('t-'+k).classList.toggle('hide',k!==n);});document.querySelectorAll('.tb').forEach(function(x){x.classList.remove('on');});if(b)b.classList.add('on');}
 function norm(v){v=String(v||'').toLowerCase();if(v.indexOf('বাংলালিংক')>-1||v.indexOf('banglalink')>-1)return'Banglalink';if(v.indexOf('রবি')>-1||v.indexOf('robi')>-1)return'Robi';if(v.indexOf('airtel')>-1)return'Airtel';if(v.indexOf('teletalk')>-1)return'Teletalk';return'Grameenphone';}
-function pick(i){var o=offers[i]||{};oo.value=norm(o.operator);oi.value=o.offer_id||'';oa.value=o.price||'';tab('order',document.querySelectorAll('.tb')[1]);}
-function api(p){return fetch(API+'?'+new URLSearchParams(p)).then(function(r){return r.json();});}
+function pick(i){var o=offers[i]||{};el('oo').value=norm(o.operator);el('oi').value=o.offer_id||'';el('oa').value=o.price||'';tab('order',document.querySelectorAll('.tb')[1]);}
+function api(p){return fetch(API+'?'+new URLSearchParams(p)).then(function(r){return r.text();}).then(function(t){return JSON.parse(t);});}
 function send(e,act,p){e.preventDefault();p.action=act;msg('অপেক্ষা করুন...',true);api(p).then(function(d){msg(d.ok?JSON.stringify(d):'ব্যর্থ: '+d.message,!!d.ok);}).catch(function(err){msg('সমস্যা: '+err.message,false);});}
-api({action:'offers'}).then(function(d){offers=(d&&d.offers)||[];list.outerHTML=offers.length?offers.map(function(o,i){return'<div class="card"><div class="meta">'+(o.operator||'')+' • '+(o.validity||'')+' • ID: '+(o.offer_id||'-')+'</div><div class="title">'+(o.title||'')+'</div><div class="row"><div class="price">৳'+(o.price||0)+'</div><button class="btn" onclick="pick('+i+')">অর্ডার করুন</button></div></div>';}).join(''):'<div class="card">কোনো সক্রিয় অফার নেই</div>';}).catch(function(err){list.textContent='লোড সমস্যা: '+err.message;});
+var timer=setTimeout(function(){var b=el('list');if(b&&b.textContent.indexOf('লোড হচ্ছে')>-1)b.textContent='সময় বেশি নিচ্ছে। API লিংক চেক করুন।';},8000);
+api({action:'offers'}).then(function(d){clearTimeout(timer);offers=(d&&d.offers)||[];el('list').outerHTML=offers.length?offers.map(function(o,i){return'<div class="card"><div class="meta">'+(o.operator||'')+' • '+(o.validity||'')+' • ID: '+(o.offer_id||'-')+'</div><div class="title">'+(o.title||'')+'</div><div class="row"><div class="price">৳'+(o.price||0)+'</div><button class="btn" onclick="pick('+i+')">অর্ডার করুন</button></div></div>';}).join(''):'<div class="card">কোনো সক্রিয় অফার নেই</div>';}).catch(function(err){clearTimeout(timer);el('list').textContent='এরর: '+err.message;});
 </script>
 </body>
 </html>
