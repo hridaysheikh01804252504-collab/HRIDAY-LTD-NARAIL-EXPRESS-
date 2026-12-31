@@ -25,10 +25,10 @@
     }
     .header h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; }
     .header p { margin: 4px 0 0; font-size: 12px; opacity: 0.9; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
     .tab-btn {
-      flex: 1; padding: 10px; border: none; border-radius: 10px;
-      background: #dce5f2; color: #16202a; font-weight: 600; cursor: pointer;
+      flex: 1; padding: 9px 4px; border: none; border-radius: 10px;
+      background: #dce5f2; color: #16202a; font-weight: 600; font-size: 12px; cursor: pointer;
     }
     .tab-btn.active { background: #0b5ed7; color: #fff; }
     .card {
@@ -56,21 +56,23 @@
     .msg.ok { display: block; background: #d1fae5; color: #065f46; }
     .msg.err { display: block; background: #fee2e2; color: #991b1b; }
     .hidden { display: none; }
+    h3 { margin: 0 0 6px; font-size: 15px; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
       <h1>HRIDAY LTD NARAIL EXPRESS</h1>
-      <p>অফার, অর্ডার ও ডিপোজিট প্যানেল</p>
+      <p>অফার, অর্ডার, ডিপোজিট ও অ্যাকাউন্ট প্যানেল</p>
     </div>
 
     <div id="statusMsg" class="msg"></div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('offers', this)">অফারসমূহ</button>
+      <button class="tab-btn active" onclick="showTab('offers', this)">অফার</button>
       <button class="tab-btn" onclick="showTab('order', this)">অর্ডার</button>
       <button class="tab-btn" onclick="showTab('deposit', this)">ডিপোজিট</button>
+      <button class="tab-btn" onclick="showTab('account', this)">অ্যাকাউন্ট</button>
     </div>
 
     <div id="tab-offers">
@@ -131,6 +133,33 @@
         <button class="btn btn-full" type="submit">ডিপোজিট রিকোয়েস্ট পাঠান</button>
       </form>
     </div>
+
+    <div id="tab-account" class="hidden">
+      <form class="card" onsubmit="submitBalance(event)">
+        <h3>ব্যালেন্স চেক</h3>
+        <label>User ID</label>
+        <input id="bUserId" value="U1001" required />
+
+        <label>PIN</label>
+        <input id="bPin" type="password" value="1234" required />
+
+        <button class="btn btn-full" type="submit">ব্যালেন্স দেখুন</button>
+      </form>
+
+      <form class="card" onsubmit="submitRegister(event)">
+        <h3>নতুন অ্যাকাউন্ট খুলুন</h3>
+        <label>আপনার নাম</label>
+        <input id="rName" placeholder="পূর্ণ নাম লিখুন" required />
+
+        <label>মোবাইল নম্বর</label>
+        <input id="rPhone" placeholder="017XXXXXXXX" required />
+
+        <label>নতুন PIN (কমপক্ষে ৪ সংখ্যা)</label>
+        <input id="rPin" type="password" minlength="4" placeholder="যেমন: 4567" required />
+
+        <button class="btn btn-full" type="submit">রেজিস্ট্রেশন করুন</button>
+      </form>
+    </div>
   </div>
 
   <script>
@@ -152,7 +181,7 @@
     }
 
     function showTab(name, btn) {
-      ['offers', 'order', 'deposit'].forEach(t => {
+      ['offers', 'order', 'deposit', 'account'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
       });
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -167,14 +196,33 @@
       showTab('order', orderBtn);
     }
 
-    function loadOffers() {
-      const box = document.getElementById('offersList');
-      const cbName = 'hridayOffersCb_' + Date.now();
-      const script = document.createElement('script');
+    function callApi(params) {
+      return new Promise((resolve, reject) => {
+        const cbName = 'hridayCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const script = document.createElement('script');
+        const query = new URLSearchParams({ ...params, callback: cbName }).toString();
 
-      window[cbName] = function (data) {
-        delete window[cbName];
-        script.remove();
+        window[cbName] = function (data) {
+          delete window[cbName];
+          script.remove();
+          resolve(data);
+        };
+
+        script.onerror = function () {
+          delete window[cbName];
+          script.remove();
+          reject(new Error('সার্ভারের সাথে সংযোগ হয়নি'));
+        };
+
+        script.src = API_URL + '?' + query;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function loadOffers() {
+      const box = document.getElementById('offersList');
+      try {
+        const data = await callApi({ action: 'offers' });
         if (!data || !data.ok || !data.offers || data.offers.length === 0) {
           box.textContent = 'কোনো সক্রিয় অফার পাওয়া যায়নি।';
           return;
@@ -189,32 +237,16 @@
             </div>
           </div>
         `).join('') + '</div>';
-      };
-
-      script.onerror = function () {
-        delete window[cbName];
-        script.remove();
-        box.textContent = 'API চালু হয়নি। Apps Script-এ New version দিয়ে Deploy ও Who has access: Anyone চেক করুন।';
-      };
-
-      script.src = API_URL + '?action=offers&callback=' + cbName;
-      document.body.appendChild(script);
-    }
-
-    async function postData(payload) {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-      return res.json();
+      } catch (err) {
+        box.textContent = err.message;
+      }
     }
 
     async function submitOrder(e) {
       e.preventDefault();
       showMessage('অর্ডার পাঠানো হচ্ছে...', true);
       try {
-        const data = await postData({
+        const data = await callApi({
           action: 'place_order',
           user_id: document.getElementById('oUserId').value.trim(),
           pin: document.getElementById('oPin').value.trim(),
@@ -222,7 +254,7 @@
           operator: document.getElementById('oOperator').value,
           target_number: document.getElementById('oNumber').value.trim(),
           offer_id: document.getElementById('oOfferId').value.trim(),
-          amount: Number(document.getElementById('oAmount').value),
+          amount: document.getElementById('oAmount').value,
           note: document.getElementById('oNote').value.trim()
         });
         if (data.ok) {
@@ -231,7 +263,7 @@
           showMessage('ব্যর্থ: ' + data.message, false);
         }
       } catch (err) {
-        showMessage('নেটওয়ার্ক সমস্যা: ' + err.message, false);
+        showMessage('সমস্যা: ' + err.message, false);
       }
     }
 
@@ -239,24 +271,4 @@
       e.preventDefault();
       showMessage('ডিপোজিট রিকোয়েস্ট পাঠানো হচ্ছে...', true);
       try {
-        const data = await postData({
-          action: 'add_deposit',
-          user_id: document.getElementById('dUserId').value.trim(),
-          method: document.getElementById('dMethod').value,
-          trx_id: document.getElementById('dTrxId').value.trim(),
-          amount: Number(document.getElementById('dAmount').value)
-        });
-        if (data.ok) {
-          showMessage(`সফল! Deposit ID: ${data.deposit_id}`, true);
-        } else {
-          showMessage('ব্যর্থ: ' + data.message, false);
-        }
-      } catch (err) {
-        showMessage('নেটওয়ার্ক সমস্যা: ' + err.message, false);
-      }
-    }
-
-    loadOffers();
-  </script>
-</body>
-</html>
+        const data = await callApi({
