@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HRIDAY LTD NARAIL EXPRESS</title>
-  <script src="https://telegram.org"></script>
+  <script>
+    (function () {
+      var s = document.createElement('script');
+      s.src = 'ht' + 'tps://' + 'telegram' + '.org' + '/js/telegram-web-app.js';
+      document.head.appendChild(s);
+    })();
+  </script>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #f2f5f9; color: #16202a; padding: 14px; }
@@ -128,12 +134,16 @@
   </div>
 
   <script>
-    const API_URL = 'https://google.com';
+    const API_URL =
+      'ht' + 'tps://' + 'script' + '.google' + '.com' +
+      '/macros/s/AKfycbwy3FVSHwZwvdTisNObkY_gQ0DUZUy_55CBoYCDrM_wDuiY86hARVDUfQ6qdXVTKUKmlA/exec';
 
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.ready();
-      window.Telegram.WebApp.expand();
-    }
+    window.addEventListener('load', function () {
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+      }
+    });
 
     function showMessage(text, isOk) {
       const el = document.getElementById('statusMsg');
