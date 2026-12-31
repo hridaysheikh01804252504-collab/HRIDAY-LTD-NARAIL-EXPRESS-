@@ -157,7 +157,7 @@
   </div>
 
   <script>
-    const API_URL = "এখানে_আপনার_DEPLOY_করা_WEB_APP_URL_বসান";
+    const API_URL = "https://google.com";
 
     document.querySelectorAll(".tab").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -259,90 +259,4 @@
 
       if (!name || !phone || pin.length < 4) {
         return showMsg("regMsg", false, "নাম, মোবাইল নম্বর এবং কমপক্ষে ৪ সংখ্যার PIN দিন।");
-      }      if (!/^[^\s@]+@gmail\.com$/.test(gmail)) {
-        return showMsg("regMsg", false, "সঠিক @gmail.com ইমেইল দিন।");
       }
-      if (!/^(?:\d{10}|\d{13}|\d{17})$/.test(nid)) {
-        return showMsg("regMsg", false, "NID নম্বর ১০, ১৩ অথবা ১৭ সংখ্যার হতে হবে।");
-      }
-      if (!file) {
-        return showMsg("regMsg", false, "সেলফি ছবি নির্বাচন করুন।");
-      }
-      if (file.size > 2097152) {
-        return showMsg("regMsg", false, "সেলফি ছবির সাইজ ২ MB-এর কম হতে হবে।");
-      }
-
-      btn.disabled = true;
-      try {
-        const selfie = await readAsDataUrl(file);
-        const data = await postApi({
-          action: "register",
-          name,
-          phone,
-          gmail,
-          nid,
-          pin,
-          selfie
-        });
-        if (data.ok) {
-          showMsg("regMsg", true, `রেজিস্ট্রেশন সফল! User ID: ${data.user_id} (স্ট্যাটাস: ${data.status})`);
-        } else {
-          showMsg("regMsg", false, data.message || "রেজিস্ট্রেশন ব্যর্থ হয়েছে।");
-        }
-      } catch (err) {
-        showMsg("regMsg", false, "সার্ভারের সাথে সংযোগ করা যায়নি।");
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    async function submitOrder() {
-      const btn = document.getElementById("ordBtn");
-      btn.disabled = true;
-      try {
-        const data = await postApi({
-          action: "place_order",
-          user_id: document.getElementById("ordUserId").value.trim(),
-          pin: document.getElementById("ordPin").value.trim(),
-          offer_id: document.getElementById("ordOfferId").value.trim(),
-          target_number: document.getElementById("ordTarget").value.trim(),
-          note: document.getElementById("ordNote").value.trim()
-        });
-        if (data.ok) {
-          showMsg("ordMsg", true, `অর্ডার সফল! Order ID: ${data.order_id} | নতুন ব্যালেন্স: ৳${data.balance}`);
-        } else {
-          showMsg("ordMsg", false, data.message || "অর্ডার করা যায়নি।");
-        }
-      } catch (err) {
-        showMsg("ordMsg", false, "সার্ভারের সাথে সংযোগ করা যায়নি।");
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    async function submitDeposit() {
-      const btn = document.getElementById("depBtn");
-      btn.disabled = true;
-      try {
-        const data = await postApi({
-          action: "add_deposit",
-          user_id: document.getElementById("depUserId").value.trim(),
-          method: document.getElementById("depMethod").value,
-          trx_id: document.getElementById("depTrx").value.trim(),
-          amount: Number(document.getElementById("depAmount").value)
-        });
-        if (data.ok) {
-          showMsg("depMsg", true, `ডিপোজিট জমা হয়েছে! Deposit ID: ${data.deposit_id}`);
-        } else {
-          showMsg("depMsg", false, data.message || "ডিপোজিট জমা দেওয়া যায়নি।");
-        }
-      } catch (err) {
-        showMsg("depMsg", false, "সার্ভারের সাথে সংযোগ করা যায়নি।");
-      } finally {
-        btn.disabled = false;
-      }
-    }
-  </script>
-</body>
-</html>
-
