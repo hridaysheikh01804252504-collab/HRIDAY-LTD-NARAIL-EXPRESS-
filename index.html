@@ -165,7 +165,7 @@
   <script>
     const API_URL =
       'ht' + 'tps://' + 'script' + '.google' + '.com' +
-      '/macros/s/AKfycbwy3FVSHwZwvdTisNObkY_gQ0DUZUy_55CBoYCDrM_wDuiY86hARVDUfQ6qdXVTKUKmlA/exec';
+      '/macros/s/AKfycbwoDIi1Xj0icIITsOSIxguH0Jh9BHJP-6JywPEHTX479WNQs6ZaNCEoYIITXTg4HzzI_g/exec';
 
     window.addEventListener('load', function () {
       if (window.Telegram && window.Telegram.WebApp) {
@@ -188,8 +188,17 @@
       if (btn) btn.classList.add('active');
     }
 
+    function normalizeOperator(op) {
+      const val = String(op || '').trim().toLowerCase();
+      if (val.includes('বাংলালিংক') || val.includes('banglalink') || val === 'bl') return 'Banglalink';
+      if (val.includes('রবি') || val.includes('robi')) return 'Robi';
+      if (val.includes('এয়ারটেল') || val.includes('airtel')) return 'Airtel';
+      if (val.includes('টেলিটক') || val.includes('teletalk')) return 'Teletalk';
+      return 'Grameenphone';
+    }
+
     function selectOffer(offer) {
-      document.getElementById('oOperator').value = offer.operator || 'Grameenphone';
+      document.getElementById('oOperator').value = normalizeOperator(offer.operator);
       document.getElementById('oOfferId').value = offer.offer_id || '';
       document.getElementById('oAmount').value = offer.price || '';
       const orderBtn = document.querySelectorAll('.tab-btn')[1];
@@ -229,10 +238,10 @@
         }
         box.outerHTML = '<div id="offersList">' + data.offers.map((o) => `
           <div class="card">
-            <div class="offer-meta">${o.operator} • ${o.validity} • ID: ${o.offer_id}</div>
-            <div class="offer-title">${o.title}</div>
+            <div class="offer-meta">${o.operator || ''} • ${o.validity || ''} • ID: ${o.offer_id || '-'}</div>
+            <div class="offer-title">${o.title || ''}</div>
             <div class="price-row">
-              <div class="price">৳${o.price}</div>
+              <div class="price">৳${o.price || 0}</div>
               <button class="btn" onclick='selectOffer(${JSON.stringify(o)})'>অর্ডার করুন</button>
             </div>
           </div>
@@ -256,19 +265,3 @@
           offer_id: document.getElementById('oOfferId').value.trim(),
           amount: document.getElementById('oAmount').value,
           note: document.getElementById('oNote').value.trim()
-        });
-        if (data.ok) {
-          showMessage(`সফল! Order ID: ${data.order_id} | নতুন ব্যালেন্স: ৳${data.balance}`, true);
-        } else {
-          showMessage('ব্যর্থ: ' + data.message, false);
-        }
-      } catch (err) {
-        showMessage('সমস্যা: ' + err.message, false);
-      }
-    }
-
-    async function submitDeposit(e) {
-      e.preventDefault();
-      showMessage('ডিপোজিট রিকোয়েস্ট পাঠানো হচ্ছে...', true);
-      try {
-        const data = await callApi({
