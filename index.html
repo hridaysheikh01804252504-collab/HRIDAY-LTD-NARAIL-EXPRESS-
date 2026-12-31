@@ -1,91 +1,262 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HRIDAY LTD NARAIL EXPRESS</title>
-<style>
-*{box-sizing:border-box;font-family:system-ui,sans-serif}
-body{margin:0;background:#f2f5f9;color:#16202a;padding:14px}
-.c{max-width:480px;margin:0 auto}
-.h{background:linear-gradient(135deg,#0b5ed7,#084298);color:#fff;padding:16px;border-radius:14px;text-align:center;margin-bottom:14px}
-.h h1{margin:0;font-size:18px}.h p{margin:4px 0 0;font-size:12px;opacity:.9}
-.tabs{display:flex;gap:6px;margin-bottom:14px}
-.tb{flex:1;padding:9px 4px;border:0;border-radius:10px;background:#dce5f2;font-weight:600;font-size:12px}
-.tb.on{background:#0b5ed7;color:#fff}
-.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
-.meta{font-size:12px;color:#52606d}.title{font-weight:700;font-size:15px;margin:4px 0}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.price{font-size:16px;font-weight:800;color:#0b5ed7}
-label{display:block;font-size:12px;font-weight:600;margin:8px 0 4px}
-input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px}
-.btn{background:#0b5ed7;color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;font-size:14px}
-.full{width:100%;margin-top:12px;padding:12px}
-.msg{padding:10px;border-radius:8px;font-size:13px;margin-bottom:12px;display:none}
-.ok{display:block;background:#d1fae5;color:#065f46}
-.err{display:block;background:#fee2e2;color:#991b1b}
-.hide{display:none}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HRIDAY LTD NARAIL EXPRESS</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f2f5f9; color: #111827; padding: 12px; }
+    .wrap { max-width: 480px; margin: 0 auto; }
+    .header {
+      background: #0d5bd9; color: #fff; padding: 14px 16px;
+      border-radius: 14px; text-align: center; font-weight: 700;
+      font-size: 17px; margin-bottom: 12px;
+    }
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      background: #fff; padding: 6px; border-radius: 14px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06); margin-bottom: 12px;
+    }
+    .tab {
+      border: 0; background: #eef2f7; color: #1f2937; padding: 10px 4px;
+      border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .tab.active { background: #0d5bd9; color: #fff; }
+    .card {
+      background: #fff; border-radius: 16px; padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 12px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 5px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid #d1d5db;
+      border-radius: 10px; font-size: 15px; background: #fff;
+    }
+    button.primary {
+      width: 100%; margin-top: 14px; padding: 12px; border: 0;
+      border-radius: 10px; background: #0d5bd9; color: #fff;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    button.primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .offer-item {
+      border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .offer-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .offer-meta { font-size: 13px; color: #4b5563; margin-bottom: 8px; }
+    .msg {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      font-size: 14px; display: none; word-break: break-word;
+    }
+    .msg.ok { display: block; background: #dcfce7; color: #166534; }
+    .msg.err { display: block; background: #fee2e2; color: #991b1b; }
+    .hint { font-size: 12px; color: #6b7280; margin-top: 4px; }
+  </style>
 </head>
 <body>
-<div class="c">
-  <div class="h"><h1>HRIDAY LTD NARAIL EXPRESS</h1><p>অফার, অর্ডার, ডিপোজিট ও অ্যাকাউন্ট প্যানেল</p></div>
-  <div id="m" class="msg"></div>
-  <div class="tabs">
-    <button class="tb on" onclick="tab('offers',this)">অফার</button>
-    <button class="tb" onclick="tab('order',this)">অর্ডার</button>
-    <button class="tb" onclick="tab('deposit',this)">ডিপোজিট</button>
-    <button class="tb" onclick="tab('account',this)">অ্যাকাউন্ট</button>
+  <div class="wrap">
+    <div class="header">HRIDAY LTD NARAIL EXPRESS</div>
+
+    <div class="tabs">
+      <button class="tab" data-tab="offers">অফার</button>
+      <button class="tab" data-tab="order">অর্ডার</button>
+      <button class="tab" data-tab="deposit">ডিপোজিট</button>
+      <button class="tab active" data-tab="account">অ্যাকাউন্ট</button>
+    </div>
+
+    <div id="offers" class="section">
+      <div class="card">
+        <button class="primary" style="margin-top:0" onclick="loadOffers()">অফার রিফ্রেশ করুন</button>
+        <div id="offersList" style="margin-top:12px">লোড হচ্ছে...</div>
+      </div>
+    </div>
+
+    <div id="order" class="section">
+      <div class="card">
+        <label>User ID</label>
+        <input id="ordUserId" type="text" placeholder="U1001" />
+
+        <label>PIN</label>
+        <input id="ordPin" type="password" placeholder="••••" />
+
+        <label>Offer ID</label>
+        <input id="ordOfferId" type="text" placeholder="OF1" />
+
+        <label>মোবাইল নম্বর (যে নম্বরে অফার যাবে)</label>
+        <input id="ordTarget" type="tel" placeholder="01XXXXXXXXX" />
+
+        <label>নোট (ঐচ্ছিক)</label>
+        <input id="ordNote" type="text" placeholder="প্রয়োজনীয় নোট" />
+
+        <button class="primary" id="ordBtn" onclick="submitOrder()">অর্ডার করুন</button>
+        <div id="ordMsg" class="msg"></div>
+      </div>
+    </div>
+
+    <div id="deposit" class="section">
+      <div class="card">
+        <label>User ID</label>
+        <input id="depUserId" type="text" placeholder="U1001" />
+
+        <label>পেমেন্ট মাধ্যম</label>
+        <select id="depMethod">
+          <option value="bKash">bKash</option>
+          <option value="Nagad">Nagad</option>
+          <option value="Rocket">Rocket</option>
+          <option value="Bank">Bank</option>
+        </select>
+
+        <label>Transaction ID (TrxID)</label>
+        <input id="depTrx" type="text" placeholder="TrxID লিখুন" />
+
+        <label>টাকার পরিমাণ</label>
+        <input id="depAmount" type="number" min="1" placeholder="500" />
+
+        <button class="primary" id="depBtn" onclick="submitDeposit()">ডিপোজিট জমা দিন</button>
+        <div id="depMsg" class="msg"></div>
+      </div>
+    </div>
+
+    <div id="account" class="section active">
+      <div class="card">
+        <label>User ID</label>
+        <input id="balUserId" type="text" placeholder="U1001" />
+
+        <label>PIN</label>
+        <input id="balPin" type="password" placeholder="••••" />
+
+        <button class="primary" id="balBtn" onclick="checkBalance()">ব্যালেন্স দেখুন</button>
+        <div id="balMsg" class="msg"></div>
+      </div>
+
+      <div class="card">
+        <label>নাম</label>
+        <input id="regName" type="text" placeholder="আপনার পূর্ণ নাম" />
+
+        <label>মোবাইল নম্বর</label>
+        <input id="regPhone" type="tel" placeholder="01XXXXXXXXX" />
+
+        <label>নতুন PIN</label>
+        <input id="regPin" type="password" placeholder="কমপক্ষে ৪ সংখ্যা" />
+
+        <label>Gmail</label>
+        <input id="regGmail" type="email" placeholder="example@gmail.com" />
+
+        <label>NID নম্বর (১০ / ১৩ / ১৭ সংখ্যা)</label>
+        <input id="regNid" type="text" inputmode="numeric" placeholder="NID নম্বর লিখুন" />
+
+        <label>সেলফি ছবি (JPG / PNG / WebP, সর্বোচ্চ 2 MB)</label>
+        <input id="regSelfie" type="file" accept="image/jpeg,image/png,image/webp" capture="user" />
+        <div class="hint">ক্যামেরা দিয়ে পরিষ্কার সেলফি তুলুন অথবা গ্যালারি থেকে দিন।</div>
+
+        <button class="primary" id="regBtn" onclick="submitRegister()">রেজিস্ট্রেশন করুন</button>
+        <div id="regMsg" class="msg"></div>
+      </div>
+    </div>
   </div>
-  <div id="t-offers"><div id="list" class="card">অফার লোড হচ্ছে (v2)...</div></div>
-  <div id="t-order" class="hide">
-    <form class="card" onsubmit="send(event,'place_order',{user_id:el('ou').value,pin:el('op').value,type:'offer',operator:el('oo').value,target_number:el('on').value,offer_id:el('oi').value,amount:el('oa').value,note:el('ont').value})">
-      <label>User ID</label><input id="ou" value="U1001" required>
-      <label>PIN</label><input id="op" type="password" value="1234" required>
-      <label>Operator</label><select id="oo"><option>Grameenphone</option><option>Robi</option><option>Airtel</option><option>Banglalink</option><option>Teletalk</option></select>
-      <label>Target Number</label><input id="on" placeholder="017XXXXXXXX" required>
-      <label>Offer ID</label><input id="oi" placeholder="OF1">
-      <label>Amount (টাকা)</label><input id="oa" type="number" min="1" required>
-      <label>Note</label><input id="ont">
-      <button class="btn full">অর্ডার কনফার্ম করুন</button>
-    </form>
-  </div>
-  <div id="t-deposit" class="hide">
-    <form class="card" onsubmit="send(event,'add_deposit',{user_id:el('du').value,method:el('dm').value,trx_id:el('dt').value,amount:el('da').value})">
-      <label>User ID</label><input id="du" value="U1001" required>
-      <label>Method</label><select id="dm"><option>bKash</option><option>Nagad</option><option>Rocket</option></select>
-      <label>TrxID</label><input id="dt" required>
-      <label>Amount (টাকা)</label><input id="da" type="number" min="1" required>
-      <button class="btn full">ডিপোজিট রিকোয়েস্ট পাঠান</button>
-    </form>
-  </div>
-  <div id="t-account" class="hide">
-    <form class="card" onsubmit="send(event,'balance',{user_id:el('bu').value,pin:el('bp').value})">
-      <label>User ID</label><input id="bu" value="U1001" required>
-      <label>PIN</label><input id="bp" type="password" value="1234" required>
-      <button class="btn full">ব্যালেন্স দেখুন</button>
-    </form>
-    <form class="card" onsubmit="send(event,'register',{name:el('rn').value,phone:el('rp').value,pin:el('rpin').value})">
-      <label>নাম</label><input id="rn" required>
-      <label>মোবাইল নম্বর</label><input id="rp" required>
-      <label>নতুন PIN</label><input id="rpin" type="password" minlength="4" required>
-      <button class="btn full">রেজিস্ট্রেশন করুন</button>
-    </form>
-  </div>
-</div>
-<script>
-var ID='AKfycbwoDIi1Xj0icIITsOSIxguH0Jh9BHJP-6JywPEHTX479WNQs6ZaNCEoYIITXTg4HzzI_g';
-var API='ht'+'tps://'+'script'+'.google'+'.com/macros/s/'+ID+'/exec';
-var offers=[];
-function el(id){return document.getElementById(id);}
-function msg(t,ok){var m=el('m');m.textContent=t;m.className='msg '+(ok?'ok':'err');}
-function tab(n,b){['offers','order','deposit','account'].forEach(function(k){el('t-'+k).classList.toggle('hide',k!==n);});document.querySelectorAll('.tb').forEach(function(x){x.classList.remove('on');});if(b)b.classList.add('on');}
-function norm(v){v=String(v||'').toLowerCase();if(v.indexOf('বাংলালিংক')>-1||v.indexOf('banglalink')>-1)return'Banglalink';if(v.indexOf('রবি')>-1||v.indexOf('robi')>-1)return'Robi';if(v.indexOf('airtel')>-1)return'Airtel';if(v.indexOf('teletalk')>-1)return'Teletalk';return'Grameenphone';}
-function pick(i){var o=offers[i]||{};el('oo').value=norm(o.operator);el('oi').value=o.offer_id||'';el('oa').value=o.price||'';tab('order',document.querySelectorAll('.tb')[1]);}
-function api(p){return fetch(API+'?'+new URLSearchParams(p)).then(function(r){return r.text();}).then(function(t){return JSON.parse(t);});}
-function send(e,act,p){e.preventDefault();p.action=act;msg('অপেক্ষা করুন...',true);api(p).then(function(d){msg(d.ok?JSON.stringify(d):'ব্যর্থ: '+d.message,!!d.ok);}).catch(function(err){msg('সমস্যা: '+err.message,false);});}
-var timer=setTimeout(function(){var b=el('list');if(b&&b.textContent.indexOf('লোড হচ্ছে')>-1)b.textContent='সময় বেশি নিচ্ছে। API লিংক চেক করুন।';},8000);
-api({action:'offers'}).then(function(d){clearTimeout(timer);offers=(d&&d.offers)||[];el('list').outerHTML=offers.length?offers.map(function(o,i){return'<div class="card"><div class="meta">'+(o.operator||'')+' • '+(o.validity||'')+' • ID: '+(o.offer_id||'-')+'</div><div class="title">'+(o.title||'')+'</div><div class="row"><div class="price">৳'+(o.price||0)+'</div><button class="btn" onclick="pick('+i+')">অর্ডার করুন</button></div></div>';}).join(''):'<div class="card">কোনো সক্রিয় অফার নেই</div>';}).catch(function(err){clearTimeout(timer);el('list').textContent='এরর: '+err.message;});
-</script>
-</body>
-</html>
+
+  <script>
+    const API_URL = "এখানে_আপনার_DEPLOY_করা_WEB_APP_URL_বসান";
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        const id = btn.dataset.tab;
+        document.getElementById(id).classList.add("active");
+        if (id === "offers") loadOffers();
+      });
+    });
+
+    function showMsg(elId, ok, text) {
+      const el = document.getElementById(elId);
+      el.className = "msg " + (ok ? "ok" : "err");
+      el.textContent = text;
+    }
+
+    async function postApi(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    function readAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function loadOffers() {
+      const list = document.getElementById("offersList");
+      list.textContent = "লোড হচ্ছে...";
+      try {
+        const res = await fetch(API_URL + "?action=offers");
+        const data = await res.json();
+        if (!data.ok || !Array.isArray(data.offers) || data.offers.length === 0) {
+          list.textContent = "এই মুহূর্তে কোনো সক্রিয় অফার নেই।";
+          return;
+        }
+        list.innerHTML = "";
+        data.offers.forEach((o) => {
+          const box = document.createElement("div");
+          box.className = "offer-item";
+          box.innerHTML = `
+            <div class="offer-title">${o.title || o.offer_id}</div>
+            <div class="offer-meta">${o.operator || ""} • ${o.validity || ""} • ৳${o.price ?? ""}</div>
+          `;
+          const pick = document.createElement("button");
+          pick.className = "primary";
+          pick.style.marginTop = "0";
+          pick.textContent = "এই অফার নিন";
+          pick.onclick = () => {
+            document.getElementById("ordOfferId").value = o.offer_id || "";
+            document.querySelector('.tab[data-tab="order"]').click();
+          };
+          box.appendChild(pick);
+          list.appendChild(box);
+        });
+      } catch (err) {
+        list.textContent = "অফার লোড করতে সমস্যা হয়েছে।";
+      }
+    }
+
+    async function checkBalance() {
+      const btn = document.getElementById("balBtn");
+      btn.disabled = true;
+      try {
+        const data = await postApi({
+          action: "balance",
+          user_id: document.getElementById("balUserId").value.trim(),
+          pin: document.getElementById("balPin").value.trim()
+        });
+        if (data.ok) {
+          showMsg("balMsg", true, `নাম: ${data.name} | স্ট্যাটাস: ${data.status} | ব্যালেন্স: ৳${data.balance}`);
+        } else {
+          showMsg("balMsg", false, data.message || "তথ্য পাওয়া যায়নি।");
+        }
+      } catch (err) {
+        showMsg("balMsg", false, "সার্ভারের সাথে সংযোগ করা যায়নি।");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitRegister() {
+      const btn = document.getElementById("regBtn");
+      const name = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const pin = document.getElementById("regPin").value.trim();
+      const gmail = document.getElementById("regGmail").value.trim().toLowerCase();
+      const nid = document.getElementById("regNid").value.replace(/\D/g, "");
+      const file = document.getElementById("regSelfie").files[0];
+
+      if (!name || !phone || pin.length < 4) {
+        return showMsg("regMsg", false, "নাম, মোবাইল নম্বর এবং কমপক্ষে ৪ সংখ্যার PIN দিন।");
+      }
