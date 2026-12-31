@@ -167,12 +167,15 @@
       showTab('order', orderBtn);
     }
 
-    async function loadOffers() {
+    function loadOffers() {
       const box = document.getElementById('offersList');
-      try {
-        const res = await fetch(API_URL + '?action=offers');
-        const data = await res.json();
-        if (!data.ok || !data.offers || data.offers.length === 0) {
+      const cbName = 'hridayOffersCb_' + Date.now();
+      const script = document.createElement('script');
+
+      window[cbName] = function (data) {
+        delete window[cbName];
+        script.remove();
+        if (!data || !data.ok || !data.offers || data.offers.length === 0) {
           box.textContent = 'কোনো সক্রিয় অফার পাওয়া যায়নি।';
           return;
         }
@@ -186,9 +189,16 @@
             </div>
           </div>
         `).join('') + '</div>';
-      } catch (err) {
-        box.textContent = 'অফার লোড করতে সমস্যা হয়েছে: ' + err.message;
-      }
+      };
+
+      script.onerror = function () {
+        delete window[cbName];
+        script.remove();
+        box.textContent = 'API চালু হয়নি। Apps Script-এ New version দিয়ে Deploy ও Who has access: Anyone চেক করুন।';
+      };
+
+      script.src = API_URL + '?action=offers&callback=' + cbName;
+      document.body.appendChild(script);
     }
 
     async function postData(payload) {
