@@ -15,7 +15,7 @@
     .header h1 { margin: 0; font-size: 17px; font-weight: 700; }
     .header p { margin: 4px 0 0; font-size: 12px; opacity: 0.92; }
     .tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
       background: #fff; padding: 6px; border-radius: 14px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.06); margin-bottom: 12px;
     }
@@ -59,12 +59,14 @@
   <div class="wrap">
     <div class="header">
       <h1>HRIDAY LTD NARAIL EXPRESS</h1>
-      <p>অফার, অর্ডার, ডিপোজিট ও অ্যাকাউন্ট প্যানেল</p>
+      <p>অফার, রিচার্জ, মোবাইল ব্যাংকিং, ডিপোজিট ও অ্যাকাউন্ট প্যানেল</p>
     </div>
 
     <div class="tabs">
       <button class="tab" data-tab="offers">অফার</button>
       <button class="tab" data-tab="order">অর্ডার</button>
+      <button class="tab" data-tab="recharge">রিচার্জ</button>
+      <button class="tab" data-tab="banking">ব্যাংকিং</button>
       <button class="tab" data-tab="deposit">ডিপোজিট</button>
       <button class="tab active" data-tab="account">অ্যাকাউন্ট</button>
     </div>
@@ -78,23 +80,70 @@
 
     <div id="order" class="section">
       <div class="card">
+        <div class="hint">অফার হিট করলে drive_balance থেকে টাকা কাটবে।</div>
         <label>User ID</label>
         <input id="ordUserId" type="text" placeholder="U1001" />
-
         <label>PIN</label>
         <input id="ordPin" type="password" placeholder="••••" />
-
         <label>Offer ID</label>
         <input id="ordOfferId" type="text" placeholder="OF1" />
-
         <label>মোবাইল নম্বর (যে নম্বরে অফার যাবে)</label>
         <input id="ordTarget" type="tel" placeholder="01XXXXXXXXX" />
-
         <label>নোট (ঐচ্ছিক)</label>
         <input id="ordNote" type="text" placeholder="প্রয়োজনীয় নোট" />
-
         <button class="primary" id="ordBtn" onclick="submitOrder()">অর্ডার করুন</button>
         <div id="ordMsg" class="msg"></div>
+      </div>
+    </div>
+
+    <div id="recharge" class="section">
+      <div class="card">
+        <div class="hint">রিচার্জ দিলে main_balance থেকে টাকা কাটবে।</div>
+        <label>User ID</label>
+        <input id="rchUserId" type="text" placeholder="U1001" />
+        <label>PIN</label>
+        <input id="rchPin" type="password" placeholder="••••" />
+        <label>অপারেটর</label>
+        <select id="rchOperator">
+          <option value="Grameenphone">Grameenphone</option>
+          <option value="Banglalink">Banglalink</option>
+          <option value="Robi">Robi</option>
+          <option value="Airtel">Airtel</option>
+          <option value="Teletalk">Teletalk</option>
+        </select>
+        <label>মোবাইল নম্বর</label>
+        <input id="rchTarget" type="tel" placeholder="01XXXXXXXXX" />
+        <label>টাকার পরিমাণ</label>
+        <input id="rchAmount" type="number" min="1" placeholder="100" />
+        <label>নোট (ঐচ্ছিক)</label>
+        <input id="rchNote" type="text" placeholder="প্রয়োজনীয় নোট" />
+        <button class="primary" id="rchBtn" onclick="submitRecharge()">রিচার্জ করুন</button>
+        <div id="rchMsg" class="msg"></div>
+      </div>
+    </div>
+
+    <div id="banking" class="section">
+      <div class="card">
+        <div class="hint">মোবাইল ব্যাংকিং দিলে bank_balance থেকে টাকা কাটবে।</div>
+        <label>User ID</label>
+        <input id="mbkUserId" type="text" placeholder="U1001" />
+        <label>PIN</label>
+        <input id="mbkPin" type="password" placeholder="••••" />
+        <label>সার্ভিস</label>
+        <select id="mbkProvider">
+          <option value="bKash">bKash</option>
+          <option value="Nagad">Nagad</option>
+          <option value="Rocket">Rocket</option>
+          <option value="Upay">Upay</option>
+        </select>
+        <label>অ্যাকাউন্ট নম্বর</label>
+        <input id="mbkAccount" type="tel" placeholder="01XXXXXXXXX" />
+        <label>টাকার পরিমাণ</label>
+        <input id="mbkAmount" type="number" min="1" placeholder="500" />
+        <label>নোট (ঐচ্ছিক)</label>
+        <input id="mbkNote" type="text" placeholder="প্রয়োজনীয় নোট" />
+        <button class="primary" id="mbkBtn" onclick="submitBanking()">রিকোয়েস্ট পাঠান</button>
+        <div id="mbkMsg" class="msg"></div>
       </div>
     </div>
 
@@ -102,7 +151,12 @@
       <div class="card">
         <label>User ID</label>
         <input id="depUserId" type="text" placeholder="U1001" />
-
+        <label>কোন ব্যালেন্সে জমা হবে</label>
+        <select id="depWallet">
+          <option value="main_balance">Main Balance (রিচার্জ)</option>
+          <option value="drive_balance">Drive Balance (অফার)</option>
+          <option value="bank_balance">Bank Balance (মোবাইল ব্যাংকিং)</option>
+        </select>
         <label>পেমেন্ট মাধ্যম</label>
         <select id="depMethod">
           <option value="bKash">bKash</option>
@@ -110,13 +164,10 @@
           <option value="Rocket">Rocket</option>
           <option value="Bank">Bank</option>
         </select>
-
         <label>Transaction ID (TrxID)</label>
         <input id="depTrx" type="text" placeholder="TrxID লিখুন" />
-
         <label>টাকার পরিমাণ</label>
         <input id="depAmount" type="number" min="1" placeholder="500" />
-
         <button class="primary" id="depBtn" onclick="submitDeposit()">ডিপোজিট জমা দিন</button>
         <div id="depMsg" class="msg"></div>
       </div>
@@ -126,10 +177,8 @@
       <div class="card">
         <label>User ID</label>
         <input id="balUserId" type="text" placeholder="U1001" />
-
         <label>PIN</label>
         <input id="balPin" type="password" placeholder="••••" />
-
         <button class="primary" id="balBtn" onclick="checkBalance()">ব্যালেন্স দেখুন</button>
         <div id="balMsg" class="msg"></div>
       </div>
@@ -141,18 +190,21 @@
         <label>মোবাইল নম্বর</label>
         <input id="regPhone" type="tel" placeholder="01XXXXXXXXX" />
 
-        <label>নতুন PIN</label>
-        <input id="regPin" type="password" placeholder="কমপক্ষে ৪ সংখ্যা" />
-
         <label>Gmail</label>
         <input id="regGmail" type="email" placeholder="example@gmail.com" />
 
         <label>NID নম্বর (১০ / ১৩ / ১৭ সংখ্যা)</label>
         <input id="regNid" type="text" inputmode="numeric" placeholder="NID নম্বর লিখুন" />
 
-        <label>সেলফি ছবি (JPG / PNG / WebP, সর্বোচ্চ 2 MB)</label>
+        <label>নতুন PIN</label>
+        <input id="regPin" type="password" placeholder="কমপক্ষে ৪ সংখ্যা" />
+
+        <label>পাসওয়ার্ড</label>
+        <input id="regPassword" type="password" placeholder="কমপক্ষে ৬ অক্ষর বা সংখ্যা" />
+
+        <label>সেলফি ছবি (JPG / PNG / WebP)</label>
         <input id="regSelfie" type="file" accept="image/jpeg,image/png,image/webp" capture="user" />
-        <div class="hint">ক্যামেরা দিয়ে পরিষ্কার সেলফি তুলুন অথবা গ্যালারি থেকে দিন।</div>
+        <div class="hint">ক্যামেরা দিয়ে পরিষ্কার সেলফি তুলুন অথবা গ্যালারি থেকে দিন (বড় ছবি নিজে থেকেই ছোট হয়ে যাবে)।</div>
 
         <button class="primary" id="regBtn" onclick="submitRegister()">রেজিস্ট্রেশন করুন</button>
         <div id="regMsg" class="msg"></div>
@@ -161,12 +213,8 @@
   </div>
 
   <script>
-    const RAW_API_URL = "https://script.google.com/macros/s/AKfycbwoDIi1Xj0icIITsOSIxguH0Jh9BHJP-6JywPEHTX479WNQs6ZaNCEoYIITXTg4HzzI_g/exec";
+        const RAW_API_URL = "https://script.google.com/macros/s/AKfycbwoDIi1Xj0icIITsOSIxguH0Jh9BHJP-6JywPEHTX479WNQs6ZaNCEoYIITXTg4HzzI_g/exec";
     const API_URL = RAW_API_URL.trim().replace(/\/+$/, "");
-
-    function isApiReady() {
-      return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(API_URL);
-    }
 
     document.querySelectorAll(".tab").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -186,9 +234,6 @@
     }
 
     async function postApi(payload) {
-      if (!isApiReady()) {
-        return { ok: false, message: "আগে কোডের RAW_API_URL লাইনে Apps Script-এর /exec লিংক বসান।" };
-      }
       const res = await fetch(API_URL, {
         method: "POST",
         body: JSON.stringify(payload)
@@ -199,18 +244,27 @@
     function readAsDataUrl(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
         reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const maxSide = 1024;
+            const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.8));
+          };
+          img.src = reader.result;
+        };
         reader.readAsDataURL(file);
       });
     }
 
     async function loadOffers() {
       const list = document.getElementById("offersList");
-      if (!isApiReady()) {
-        list.textContent = "আগে কোডের RAW_API_URL লাইনে Apps Script-এর /exec লিংক বসান।";
-        return;
-      }
       list.textContent = "লোড হচ্ছে...";
       try {
         const res = await fetch(API_URL + "?action=offers");
@@ -252,13 +306,21 @@
           pin: document.getElementById("balPin").value.trim()
         });
         if (data.ok) {
-          showMsg("balMsg", true, "নাম: " + data.name + " | স্ট্যাটাস: " + data.status + " | ব্যালেন্স: ৳" + data.balance);
+          showMsg(
+            "balMsg",
+            true,
+            "নাম: " + data.name +
+            " | Main: ৳" + data.main_balance +
+            " | Drive: ৳" + data.drive_balance +
+            " | Bank: ৳" + data.bank_balance
+          );
         } else {
           showMsg("balMsg", false, data.message || "তথ্য পাওয়া যায়নি।");
         }
       } catch (err) {
         showMsg("balMsg", false, "সার্ভারের সাথে সংযোগ করা যায়নি।");
-      } finally {        btn.disabled = false;
+      } finally {
+        btn.disabled = false;
       }
     }
 
@@ -266,26 +328,18 @@
       const btn = document.getElementById("regBtn");
       const name = document.getElementById("regName").value.trim();
       const phone = document.getElementById("regPhone").value.trim();
-      const pin = document.getElementById("regPin").value.trim();
       const gmail = document.getElementById("regGmail").value.trim().toLowerCase();
       const nid = document.getElementById("regNid").value.replace(/\D/g, "");
+      const pin = document.getElementById("regPin").value.trim();
+      const password = document.getElementById("regPassword").value.trim();
       const file = document.getElementById("regSelfie").files[0];
 
-      if (!name || !phone || pin.length < 4) {
-        return showMsg("regMsg", false, "নাম, মোবাইল নম্বর এবং কমপক্ষে ৪ সংখ্যার PIN দিন।");
-      }
-      if (!/^[^\s@]+@gmail\.com$/.test(gmail)) {
-        return showMsg("regMsg", false, "সঠিক @gmail.com ইমেইল দিন।");
-      }
-      if (!/^(?:\d{10}|\d{13}|\d{17})$/.test(nid)) {
-        return showMsg("regMsg", false, "NID নম্বর ১০, ১৩ অথবা ১৭ সংখ্যার হতে হবে।");
-      }
-      if (!file) {
-        return showMsg("regMsg", false, "সেলফি ছবি নির্বাচন করুন।");
-      }
-      if (file.size > 2097152) {
-        return showMsg("regMsg", false, "সেলফি ছবির সাইজ ২ MB-এর কম হতে হবে।");
-      }
+      if (!name || !phone) return showMsg("regMsg", false, "নাম এবং মোবাইল নম্বর দিন।");
+      if (!/^[^\s@]+@gmail\.com$/.test(gmail)) return showMsg("regMsg", false, "সঠিক @gmail.com ইমেইল দিন।");
+      if (!/^(?:\d{10}|\d{13}|\d{17})$/.test(nid)) return showMsg("regMsg", false, "NID নম্বর ১০, ১৩ অথবা ১৭ সংখ্যার হতে হবে।");
+      if (pin.length < 4) return showMsg("regMsg", false, "কমপক্ষে ৪ সংখ্যার PIN দিন।");
+      if (password.length < 6) return showMsg("regMsg", false, "কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।");
+      if (!file) return showMsg("regMsg", false, "সেলফি ছবি নির্বাচন করুন।");
 
       btn.disabled = true;
       try {
@@ -297,6 +351,7 @@
           gmail,
           nid,
           pin,
+          password,
           selfie
         });
         if (data.ok) {
@@ -324,12 +379,62 @@
           note: document.getElementById("ordNote").value.trim()
         });
         if (data.ok) {
-          showMsg("ordMsg", true, "অর্ডার সফল! Order ID: " + data.order_id + " | নতুন ব্যালেন্স: ৳" + data.balance);
+          showMsg("ordMsg", true, "অর্ডার সফল! Order ID: " + data.order_id + " | নতুন Drive ব্যালেন্স: ৳" + data.drive_balance);
         } else {
           showMsg("ordMsg", false, data.message || "অর্ডার করা যায়নি।");
         }
       } catch (err) {
         showMsg("ordMsg", false, "সার্ভারের সাথে সংযোগ করা যায়নি।");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitRecharge() {
+      const btn = document.getElementById("rchBtn");
+      btn.disabled = true;
+      try {
+        const data = await postApi({
+          action: "recharge",
+          user_id: document.getElementById("rchUserId").value.trim(),
+          pin: document.getElementById("rchPin").value.trim(),
+          operator: document.getElementById("rchOperator").value,
+          target_number: document.getElementById("rchTarget").value.trim(),
+          amount: Number(document.getElementById("rchAmount").value),
+          note: document.getElementById("rchNote").value.trim()
+        });
+        if (data.ok) {
+          showMsg("rchMsg", true, "রিচার্জ জমা হয়েছে! ID: " + data.recharge_id + " | নতুন Main ব্যালেন্স: ৳" + data.main_balance);
+        } else {
+          showMsg("rchMsg", false, data.message || "রিচার্জ করা যায়নি।");
+        }
+      } catch (err) {
+        showMsg("rchMsg", false, "সার্ভারের সাথে সংযোগ করা যায়নি।");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitBanking() {
+      const btn = document.getElementById("mbkBtn");
+      btn.disabled = true;
+      try {
+        const data = await postApi({
+          action: "mobile_banking",
+          user_id: document.getElementById("mbkUserId").value.trim(),
+          pin: document.getElementById("mbkPin").value.trim(),
+          provider: document.getElementById("mbkProvider").value,
+          account_number: document.getElementById("mbkAccount").value.trim(),
+          amount: Number(document.getElementById("mbkAmount").value),
+          note: document.getElementById("mbkNote").value.trim()
+        });
+        if (data.ok) {
+          showMsg("mbkMsg", true, "রিকোয়েস্ট জমা হয়েছে! ID: " + data.banking_id + " | নতুন Bank ব্যালেন্স: ৳" + data.bank_balance);
+        } else {
+          showMsg("mbkMsg", false, data.message || "রিকোয়েস্ট পাঠানো যায়নি।");
+        }
+      } catch (err) {
+        showMsg("mbkMsg", false, "সার্ভারের সাথে সংযোগ করা যায়নি।");
       } finally {
         btn.disabled = false;
       }
@@ -342,6 +447,7 @@
         const data = await postApi({
           action: "add_deposit",
           user_id: document.getElementById("depUserId").value.trim(),
+          wallet: document.getElementById("depWallet").value,
           method: document.getElementById("depMethod").value,
           trx_id: document.getElementById("depTrx").value.trim(),
           amount: Number(document.getElementById("depAmount").value)
@@ -360,4 +466,3 @@
   </script>
 </body>
 </html>
-
