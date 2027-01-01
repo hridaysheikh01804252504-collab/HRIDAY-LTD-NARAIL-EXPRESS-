@@ -181,6 +181,8 @@
         <input id="balPin" type="password" placeholder="••••" />
         <button class="primary" id="balBtn" onclick="checkBalance()">ব্যালেন্স দেখুন</button>
         <div id="balMsg" class="msg"></div>
+        <button class="primary" id="hisBtn" onclick="checkHistory()">অর্ডার হিস্ট্রি দেখুন</button>
+        <div id="hisMsg" class="msg"></div>
       </div>
 
       <div class="card">
@@ -229,6 +231,7 @@
     function showMsg(elId, ok, text) {
       const el = document.getElementById(elId);
       el.className = "msg " + (ok ? "ok" : "err");
+      el.style.whiteSpace = "normal";
       el.textContent = text;
     }
 
@@ -296,6 +299,42 @@
         }
       } catch (err) {
         showMsg("balMsg", false, "সার্ভারের সাথে সংযোগ করা যায়নি।");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function checkHistory() {
+      const btn = document.getElementById("hisBtn");
+      btn.disabled = true;
+      try {
+        const data = await postApi({
+          action: "history",
+          user_id: document.getElementById("balUserId").value.replace(/\D/g, ""),
+          pin: document.getElementById("balPin").value.trim()
+        });
+        if (!data.ok) {
+          showMsg("hisMsg", false, data.message || "হিস্ট্রি পাওয়া যায়নি।");
+          return;
+        }
+        if (!data.orders.length) {
+          showMsg("hisMsg", true, "এখনো কোনো অফার অর্ডার করা হয়নি।");
+          return;
+        }
+        const lines = data.orders.map(
+          (o) =>
+            o.order_id +
+            " | " + o.offer_id +
+            " (" + o.target_number + ")" +
+            " | ৳" + o.price +
+            " | স্ট্যাটাস: " + o.status
+        );
+        const el = document.getElementById("hisMsg");
+        el.className = "msg ok";
+        el.style.whiteSpace = "pre-line";
+        el.textContent = lines.join("\n");
+      } catch (err) {
+        showMsg("hisMsg", false, "সার্ভারের সাথে সংযোগ করা যায়নি।");
       } finally {
         btn.disabled = false;
       }
