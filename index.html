@@ -82,7 +82,7 @@
       <div class="card">
         <div class="hint">অফার হিট করলে drive_balance থেকে টাকা কাটবে।</div>
         <label>User ID</label>
-        <input id="ordUserId" type="text" placeholder="U1001" />
+        <input id="ordUserId" type="text" inputmode="numeric" placeholder="আপনার User ID নম্বর" />
         <label>PIN</label>
         <input id="ordPin" type="password" placeholder="••••" />
         <label>Offer ID</label>
@@ -100,7 +100,7 @@
       <div class="card">
         <div class="hint">রিচার্জ দিলে main_balance থেকে টাকা কাটবে।</div>
         <label>User ID</label>
-        <input id="rchUserId" type="text" placeholder="U1001" />
+        <input id="rchUserId" type="text" inputmode="numeric" placeholder="আপনার User ID নম্বর" />
         <label>PIN</label>
         <input id="rchPin" type="password" placeholder="••••" />
         <label>অপারেটর</label>
@@ -126,7 +126,7 @@
       <div class="card">
         <div class="hint">মোবাইল ব্যাংকিং দিলে bank_balance থেকে টাকা কাটবে।</div>
         <label>User ID</label>
-        <input id="mbkUserId" type="text" placeholder="U1001" />
+        <input id="mbkUserId" type="text" inputmode="numeric" placeholder="আপনার User ID নম্বর" />
         <label>PIN</label>
         <input id="mbkPin" type="password" placeholder="••••" />
         <label>সার্ভিস</label>
@@ -150,7 +150,7 @@
     <div id="deposit" class="section">
       <div class="card">
         <label>User ID</label>
-        <input id="depUserId" type="text" placeholder="U1001" />
+        <input id="depUserId" type="text" inputmode="numeric" placeholder="আপনার User ID নম্বর" />
         <label>কোন ব্যালেন্সে জমা হবে</label>
         <select id="depWallet">
           <option value="main_balance">Main Balance (রিচার্জ)</option>
@@ -176,7 +176,7 @@
     <div id="account" class="section active">
       <div class="card">
         <label>User ID</label>
-        <input id="balUserId" type="text" placeholder="U1001" />
+        <input id="balUserId" type="text" inputmode="numeric" placeholder="আপনার User ID নম্বর" />
         <label>PIN</label>
         <input id="balPin" type="password" placeholder="••••" />
         <button class="primary" id="balBtn" onclick="checkBalance()">ব্যালেন্স দেখুন</button>
@@ -184,6 +184,9 @@
       </div>
 
       <div class="card">
+        <label>User ID (আপনার পছন্দের নম্বর)</label>
+        <input id="regUserId" type="text" inputmode="numeric" placeholder="যেকোনো নম্বর লিখুন (যেমন: 101 বা 017XXXXXXXX)" required />
+
         <label>নাম</label>
         <input id="regName" type="text" placeholder="আপনার পূর্ণ নাম" />
 
@@ -213,7 +216,7 @@
   </div>
 
   <script>
-        const RAW_API_URL = "https://script.google.com/macros/s/AKfycbwoDIi1Xj0icIITsOSIxguH0Jh9BHJP-6JywPEHTX479WNQs6ZaNCEoYIITXTg4HzzI_g/exec";
+    const RAW_API_URL = "https://script.google.com/macros/s/AKfycbwoDIi1Xj0icIITsOSIxguH0Jh9BHJP-6JywPEHTX479WNQs6ZaNCEoYIITXTg4HzzI_g/exec";
     const API_URL = RAW_API_URL.trim().replace(/\/+$/, "");
 
     document.querySelectorAll(".tab").forEach((btn) => {
@@ -302,7 +305,7 @@
       try {
         const data = await postApi({
           action: "balance",
-          user_id: document.getElementById("balUserId").value.trim(),
+          user_id: document.getElementById("balUserId").value.replace(/\D/g, ""),
           pin: document.getElementById("balPin").value.trim()
         });
         if (data.ok) {
@@ -326,6 +329,7 @@
 
     async function submitRegister() {
       const btn = document.getElementById("regBtn");
+      const user_id = document.getElementById("regUserId").value.replace(/\D/g, "");
       const name = document.getElementById("regName").value.trim();
       const phone = document.getElementById("regPhone").value.trim();
       const gmail = document.getElementById("regGmail").value.trim().toLowerCase();
@@ -334,6 +338,7 @@
       const password = document.getElementById("regPassword").value.trim();
       const file = document.getElementById("regSelfie").files[0];
 
+      if (!user_id) return showMsg("regMsg", false, "User ID হিসেবে কমপক্ষে একটি সংখ্যা দিন।");
       if (!name || !phone) return showMsg("regMsg", false, "নাম এবং মোবাইল নম্বর দিন।");
       if (!/^[^\s@]+@gmail\.com$/.test(gmail)) return showMsg("regMsg", false, "সঠিক @gmail.com ইমেইল দিন।");
       if (!/^(?:\d{10}|\d{13}|\d{17})$/.test(nid)) return showMsg("regMsg", false, "NID নম্বর ১০, ১৩ অথবা ১৭ সংখ্যার হতে হবে।");
@@ -346,6 +351,7 @@
         const selfie = await readAsDataUrl(file);
         const data = await postApi({
           action: "register",
+          user_id,
           name,
           phone,
           gmail,
@@ -355,7 +361,7 @@
           selfie
         });
         if (data.ok) {
-          showMsg("regMsg", true, "রেজিস্ট্রেশন সফল! User ID: " + data.user_id + " (স্ট্যাটাস: " + data.status + ")");
+          showMsg("regMsg", true, "রেজিস্ট্রেশন সফল! User ID: " + (data.user_id || user_id) + " (স্ট্যাটাস: " + data.status + ")");
         } else {
           showMsg("regMsg", false, data.message || "রেজিস্ট্রেশন ব্যর্থ হয়েছে।");
         }
@@ -372,7 +378,7 @@
       try {
         const data = await postApi({
           action: "place_order",
-          user_id: document.getElementById("ordUserId").value.trim(),
+          user_id: document.getElementById("ordUserId").value.replace(/\D/g, ""),
           pin: document.getElementById("ordPin").value.trim(),
           offer_id: document.getElementById("ordOfferId").value.trim(),
           target_number: document.getElementById("ordTarget").value.trim(),
@@ -396,7 +402,7 @@
       try {
         const data = await postApi({
           action: "recharge",
-          user_id: document.getElementById("rchUserId").value.trim(),
+          user_id: document.getElementById("rchUserId").value.replace(/\D/g, ""),
           pin: document.getElementById("rchPin").value.trim(),
           operator: document.getElementById("rchOperator").value,
           target_number: document.getElementById("rchTarget").value.trim(),
@@ -421,7 +427,7 @@
       try {
         const data = await postApi({
           action: "mobile_banking",
-          user_id: document.getElementById("mbkUserId").value.trim(),
+          user_id: document.getElementById("mbkUserId").value.replace(/\D/g, ""),
           pin: document.getElementById("mbkPin").value.trim(),
           provider: document.getElementById("mbkProvider").value,
           account_number: document.getElementById("mbkAccount").value.trim(),
@@ -446,7 +452,7 @@
       try {
         const data = await postApi({
           action: "add_deposit",
-          user_id: document.getElementById("depUserId").value.trim(),
+          user_id: document.getElementById("depUserId").value.replace(/\D/g, ""),
           wallet: document.getElementById("depWallet").value,
           method: document.getElementById("depMethod").value,
           trx_id: document.getElementById("depTrx").value.trim(),
